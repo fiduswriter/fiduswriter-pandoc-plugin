@@ -50,6 +50,36 @@ export class EditorPandoc {
             order: 100,
             content: [
                 {
+                    title: gettext("DOCX"),
+                    type: "action",
+                    tooltip: gettext(
+                        "Export the document to a Microsoft Word DOCX file using pandoc."
+                    ),
+                    order: 0,
+                    action: editor =>
+                        exportWithProgress(
+                            editor,
+                            "docx",
+                            "docx",
+                            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                        )
+                },
+                {
+                    title: gettext("ODT"),
+                    type: "action",
+                    tooltip: gettext(
+                        "Export the document to an OpenOffice/LibreOffice ODT file using pandoc."
+                    ),
+                    order: 0.5,
+                    action: editor =>
+                        exportWithProgress(
+                            editor,
+                            "odt",
+                            "odt",
+                            "application/vnd.oasis.opendocument.text"
+                        )
+                },
+                {
                     title: gettext("DocBook"),
                     type: "action",
                     tooltip: gettext(
