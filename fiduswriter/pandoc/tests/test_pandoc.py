@@ -177,25 +177,25 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
 
         # fill the values
         title_of_publication = self.driver.find_element(
-            By.CSS_SELECTOR, ".journaltitle .ProseMirror"
+            By.CSS_SELECTOR, ".field-journaltitle .ProseMirror"
         )
         title_of_publication.click()
         title_of_publication.send_keys("My publication title")
 
         title = self.driver.find_element(
-            By.CSS_SELECTOR, ".title .ProseMirror"
+            By.CSS_SELECTOR, ".field-title .ProseMirror"
         )
         title.click()
         title.send_keys("My title")
 
         author_firstName = self.driver.find_element(
-            By.CSS_SELECTOR, ".author .given .ProseMirror"
+            By.CSS_SELECTOR, ".field-author .given .ProseMirror"
         )
         author_firstName.click()
         author_firstName.send_keys("John")
 
         author_lastName = self.driver.find_element(
-            By.CSS_SELECTOR, ".family .ProseMirror"
+            By.CSS_SELECTOR, ".field-author .family .ProseMirror"
         )
         author_lastName.click()
         author_lastName.send_keys("Doe")
