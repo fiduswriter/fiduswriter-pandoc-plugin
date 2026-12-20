@@ -193,9 +193,13 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         closed, returning to the overview table.  When False, the dialog
         stays open so that e.g. the Export button can be used inside it.
         """
+        # Design 5: overview pages no longer render a horizontal header
+        # menu; navigation items live in the drawer opened from the site
+        # menu button in the header.
+        self.retry_click(self.driver, (By.CSS_SELECTOR, "#fw-site-menu-btn"))
         WebDriverWait(self.driver, self.wait_time).until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, 'a[href="/books/"]')
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, '.fw-site-menu-drawer a[href="/books/"]')
             )
         ).click()
 
