@@ -411,7 +411,11 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # action since @fiduswriter/editor 0.2.39, so the unscoped XPath
         # matches that item instead of the plugin's "Markdown" submenu under
         # "Other formats" and closes the menu. Scope the click to the
-        # innermost open pulldown (the "Other formats" submenu).
+        # "Other formats" submenu, which the headerbar renders with an
+        # aria-label matching its title. (An earlier version scoped to the
+        # last div.fw-pulldown in the DOM, but the marginbox options
+        # pulldowns render after the header navigation, so that no longer
+        # picks the submenu.)
         # The nested Markdown submenu opens near the bottom of the window
         # (the core export menu grew a top-level Markdown item in
         # @fiduswriter/editor 0.2.39 and Typst in 0.2.40), so this item, the
@@ -422,7 +426,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
             self.driver,
             (
                 By.XPATH,
-                '(//div[contains(@class, "fw-pulldown")])[last()]'
+                '//div[@aria-label="Other formats"]'
                 '//*[normalize-space()="Markdown"]',
             ),
         )
