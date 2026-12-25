@@ -1,5 +1,7 @@
 {
     dependencies: {
-       "pandoc-wasm": "1.0.1"
+        "@fiduswriter/pandoc": "^0.1.7",
+        "@fiduswriter/books": "^0.2.4",
+        "pandoc-wasm": "1.0.1"
     }
 }

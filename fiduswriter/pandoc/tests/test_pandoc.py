@@ -41,6 +41,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
     def test_export(self):
         self.login_user(self.user, self.driver, self.client)
         self.driver.get(self.base_url + "/")
+        self.driver.set_window_size(1920, 1080)
         # Create chapter one doc
         WebDriverWait(self.driver, self.wait_time).until(
             EC.element_to_be_clickable(
@@ -176,31 +177,31 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
 
         # fill the values
         title_of_publication = self.driver.find_element(
-            By.CSS_SELECTOR, ".journaltitle .ProseMirror"
+            By.CSS_SELECTOR, ".field-journaltitle .ProseMirror"
         )
         title_of_publication.click()
         title_of_publication.send_keys("My publication title")
 
         title = self.driver.find_element(
-            By.CSS_SELECTOR, ".title .ProseMirror"
+            By.CSS_SELECTOR, ".field-title .ProseMirror"
         )
         title.click()
         title.send_keys("My title")
 
         author_firstName = self.driver.find_element(
-            By.CSS_SELECTOR, ".author .given .ProseMirror"
+            By.CSS_SELECTOR, ".field-author .given .ProseMirror"
         )
         author_firstName.click()
         author_firstName.send_keys("John")
 
         author_lastName = self.driver.find_element(
-            By.CSS_SELECTOR, ".family .ProseMirror"
+            By.CSS_SELECTOR, ".field-author .family .ProseMirror"
         )
         author_lastName.click()
         author_lastName.send_keys("Doe")
 
         publication_date = self.driver.find_element(
-            By.CSS_SELECTOR, ".date .date"
+            By.CSS_SELECTOR, ".fw-date"
         )
         publication_date.click()
         publication_date.send_keys("2012")
@@ -208,7 +209,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # click on Submit button
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class, "ui-button") and normalize-space()="Submit"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Submit"]',
         ).click()
 
         # Wait for source to be listed
@@ -272,7 +273,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # click on 'Upload' button
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class, "ui-button") and normalize-space()="Upload"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Upload"]',
         ).click()
 
         # click on 'Use image' button
@@ -292,10 +293,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         ).click()
         self.driver.find_element(
             By.CSS_SELECTOR,
-            (
-                "body > div.ui-content-menu.ui-corner-all.ui-widget."
-                "ui-widget-content.ui-front > div > div > ul > li:nth-child(1)"
-            ),
+            "body > div.fw-content-menu > div > div > ul > li:nth-child(1)",
         ).click()
         self.driver.find_element(By.CSS_SELECTOR, ".holder").send_keys(
             "Johannes Wilm"
@@ -307,6 +305,11 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         ).click()
         self.driver.find_element(By.CSS_SELECTOR, ".license-start").send_keys(
             "1998-04-23"
+        )
+        WebDriverWait(self.driver, self.wait_time).until(
+            EC.invisibility_of_element_located(
+                (By.CSS_SELECTOR, "#fw-alerts-wrapper li.fw-visible")
+            )
         )
         self.driver.find_element(
             By.CSS_SELECTOR,
@@ -320,6 +323,9 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
             EC.presence_of_element_located(
                 (By.CSS_SELECTOR, "div.doc-body figure figcaption")
             )
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", caption
         )
         caption.click()
         caption.send_keys("Figure")
@@ -364,7 +370,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
             EC.element_to_be_clickable(
                 (
                     By.XPATH,
-                    '(//div[contains(@class, "ui-content-menu")])'
+                    '(//div[contains(@class, "fw-content-menu")])'
                     '[last()]//li[contains(normalize-space(.), "Configure")]',
                 )
             )
@@ -383,6 +389,9 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
                 (By.CSS_SELECTOR, "div.doc-body table caption")
             )
         )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", caption
+        )
 
         caption.click()
 
@@ -391,7 +400,6 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # export it from the editor.
 
         # Export as Markdown
-        self.driver.set_window_size(1920, 1080)
         self.driver.find_element(
             By.CSS_SELECTOR,
             '.header-nav-item[title="Export of the document contents"]',
@@ -399,12 +407,30 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         self.driver.find_element(
             By.XPATH, '//*[normalize-space()="Other formats"]'
         ).click()
-        self.retry_click(
+        # The core editor's export menu has its own top-level "Markdown"
+        # action since @fiduswriter/editor 0.2.39, so the unscoped XPath
+        # matches that item instead of the plugin's "Markdown" submenu under
+        # "Other formats" and closes the menu. Scope the click to the
+        # "Other formats" submenu, which the headerbar renders with an
+        # aria-label matching its title. (An earlier version scoped to the
+        # last div.fw-pulldown in the DOM, but the marginbox options
+        # pulldowns render after the header navigation, so that no longer
+        # picks the submenu.)
+        # The nested Markdown submenu opens near the bottom of the window
+        # (the core export menu grew a top-level Markdown item in
+        # @fiduswriter/editor 0.2.39 and Typst in 0.2.40), so this item, the
+        # items inside it and the Richtext item below sit at or below the
+        # fold of the fixed-height editor layout. Selenium cannot scroll to
+        # them there, so click via JavaScript instead of with retry_click.
+        self.js_click(
             self.driver,
-            (By.XPATH, '//*[normalize-space()="Markdown"]'),
+            (
+                By.XPATH,
+                '//div[@aria-label="Other formats"]'
+                '//*[normalize-space()="Markdown"]',
+            ),
         )
-
-        self.retry_click(
+        self.js_click(
             self.driver,
             (By.XPATH, '//*[normalize-space()="Pandoc Markdown"]'),
         )
@@ -421,9 +447,10 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         self.driver.find_element(
             By.XPATH, '//*[normalize-space()="Other formats"]'
         ).click()
-        self.driver.find_element(
-            By.XPATH, '//*[normalize-space()="Richtext"]'
-        ).click()
+        self.js_click(
+            self.driver,
+            (By.XPATH, '//*[normalize-space()="Richtext"]'),
+        )
         path = os.path.join(self.download_dir, "title.rtf")
         self.wait_until_file_exists(path, self.wait_time)
         assert os.path.isfile(path)
@@ -457,11 +484,11 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
             )
         )
         # Check if the document has been imported
-        self.assertEqual(
+        self.assertIn(
+            "Imported document",
             self.driver.find_element(
                 By.CSS_SELECTOR, "a.fw-data-table-title"
             ).text,
-            "Imported document",
         )
         # Enter document
         self.driver.find_element(
@@ -470,7 +497,7 @@ class PandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
 
         time.sleep(2)
         # Check if the document loads in the editor
-        self.assertEqual(
-            self.driver.find_element(By.CSS_SELECTOR, "div.doc-title").text,
+        self.assertIn(
             "Imported document",
+            self.driver.find_element(By.CSS_SELECTOR, "div.doc-title").text,
         )

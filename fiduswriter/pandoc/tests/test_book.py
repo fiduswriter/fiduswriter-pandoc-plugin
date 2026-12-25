@@ -116,7 +116,7 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
 
         self.driver.find_element(
             By.XPATH,
-            '//*[contains(@class,"ui-button") and normalize-space()="Upload"]',
+            '//*[contains(@class, "fw-button") and normalize-space()="Upload"]',
         ).click()
 
         WebDriverWait(self.driver, self.wait_time).until(
@@ -193,9 +193,13 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         closed, returning to the overview table.  When False, the dialog
         stays open so that e.g. the Export button can be used inside it.
         """
+        # Design 5: overview pages no longer render a horizontal header
+        # menu; navigation items live in the drawer opened from the site
+        # menu button in the header.
+        self.retry_click(self.driver, (By.CSS_SELECTOR, "#fw-site-menu-btn"))
         WebDriverWait(self.driver, self.wait_time).until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, 'a[href="/books/"]')
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, '.fw-site-menu-drawer a[href="/books/"]')
             )
         ).click()
 
@@ -218,20 +222,20 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Wait for the document list to be fully rendered before interacting.
         WebDriverWait(self.driver, self.wait_time).until(
             EC.visibility_of_element_located(
-                (By.CSS_SELECTOR, "#book-document-list .file")
+                (By.CSS_SELECTOR, "#book-document-list .fw-file")
             )
         )
 
         # Select the first document.
         self.driver.find_element(
-            By.CSS_SELECTOR, "#book-document-list .file .file-name"
+            By.CSS_SELECTOR, "#book-document-list .fw-file .fw-file-name"
         ).click()
         # Ensure the file selector has actually marked it as selected.
         WebDriverWait(self.driver, self.wait_time).until(
             EC.presence_of_element_located(
                 (
                     By.CSS_SELECTOR,
-                    "#book-document-list .file .file-name.selected",
+                    "#book-document-list .fw-file .fw-file-name.fw-selected",
                 )
             )
         )
@@ -239,13 +243,13 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
         # Select the second document.
         self.driver.find_element(
             By.CSS_SELECTOR,
-            "#book-document-list .file:nth-child(2) .file-name",
+            "#book-document-list .fw-file:nth-child(2) .fw-file-name",
         ).click()
         WebDriverWait(self.driver, self.wait_time).until(
             lambda driver: len(
                 driver.find_elements(
                     By.CSS_SELECTOR,
-                    "#book-document-list .file .file-name.selected",
+                    "#book-document-list .fw-file .fw-file-name.fw-selected",
                 )
             )
             == 2
@@ -269,7 +273,7 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
                 EC.element_to_be_clickable(
                     (
                         By.XPATH,
-                        '//*[contains(@class, "ui-button") '
+                        '//*[contains(@class, "fw-button") '
                         'and normalize-space()="Submit"]',
                     )
                 )
@@ -278,7 +282,7 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
             # Wait for the dialog to close before looking for the book list.
             WebDriverWait(self.driver, self.wait_time * 2).until(
                 EC.invisibility_of_element_located(
-                    (By.CSS_SELECTOR, ".ui-dialog")
+                    (By.CSS_SELECTOR, ".fw-dialog")
                 )
             )
             # The table re-renders after a save; wait for the book title.
@@ -388,7 +392,7 @@ class BookPandocTest(SeleniumHelper, ChannelsLiveServerTestCase):
             EC.element_to_be_clickable(
                 (
                     By.XPATH,
-                    '//*[contains(@class, "ui-button") '
+                    '//*[contains(@class, "fw-button") '
                     'and normalize-space()="Export"]',
                 )
             )

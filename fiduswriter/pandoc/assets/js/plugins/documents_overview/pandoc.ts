@@ -1,5 +1,6 @@
-import {getMissingDocumentListData} from "../../modules/documents/tools"
-import {PandocConversionExporter} from "../../modules/pandoc/exporter"
+import {getMissingDocumentListData} from "@fiduswriter/frontend/documents/tools"
+import {PandocConversionExporter} from "@fiduswriter/pandoc/exporter"
+import {addProgress, gettext, interpolate, shortFileTitle} from "fwtoolkit"
 
 /**
  * Pandoc plugin for the documents overview.
@@ -42,6 +43,14 @@ export class DocsPandoc {
      * Helper: start a PandocConversionExporter for the given document.
      */
     static exportDoc(doc, overview, format, ext, mime) {
+        const title = shortFileTitle(doc.title, doc.path || "")
+        const task = addProgress(
+            "info",
+            `${title}: ${gettext("Exporting via Pandoc...")}`,
+            {autoClose: 6000}
+        )
+        const progressCallback = (message, percentage) =>
+            task.update(percentage, message)
         const bibDB = {db: doc.bibliography || {}}
         const imageDB = {db: doc.images || {}}
         const csl = overview.app.csl
@@ -55,9 +64,13 @@ export class DocsPandoc {
             bibDB,
             imageDB,
             csl,
-            updated
+            updated,
+            progressCallback
         )
-        return exporter.init()
+        return exporter.init().catch(error => {
+            task.close()
+            throw error
+        })
     }
 
     /**

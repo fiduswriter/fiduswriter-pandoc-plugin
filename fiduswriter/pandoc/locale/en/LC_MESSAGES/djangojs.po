@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-02 17:43+0000\n"
+"POT-Creation-Date: 2026-12-19 07:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,160 +18,202 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: pandoc/static/js/modules/pandoc/book_exporter.js:58
-msgid "Book cannot be exported due to lack of chapters."
-msgstr "Book cannot be exported due to lack of chapters."
+#: assets/js/modules/pandoc/editor.ts:10
+#: assets/js/plugins/books_overview/pandoc.ts:61
+#: assets/js/plugins/documents_overview/pandoc.ts:49
+msgid "Exporting via Pandoc..."
+msgstr "Exporting via Pandoc..."
 
-#: pandoc/static/js/modules/pandoc/book_exporter.js:65
-msgid "Pandoc export has been initiated."
-msgstr "Pandoc export has been initiated."
-
-#: pandoc/static/js/modules/pandoc/book_exporter.js:73
-msgid "Pandoc export failed."
-msgstr "Pandoc export failed."
-
-#: pandoc/static/js/modules/pandoc/book_exporter.js:112
-msgid "Untitled"
-msgstr "Untitled"
-
-#: pandoc/static/js/modules/pandoc/editor.js:16
+#: assets/js/modules/pandoc/editor.ts:47
 msgid "Other formats"
 msgstr "Other formats"
 
-#: pandoc/static/js/modules/pandoc/editor.js:18
+#: assets/js/modules/pandoc/editor.ts:49
 msgid "Export to a lesser used format using Pandoc."
 msgstr "Export to a lesser used format using Pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:22
+#: assets/js/modules/pandoc/editor.ts:53
+msgid "DOCX"
+msgstr "DOCX"
+
+#: assets/js/modules/pandoc/editor.ts:56
+msgid "Export the document to a Microsoft Word DOCX file using pandoc."
+msgstr "Export the document to a Microsoft Word DOCX file using pandoc."
+
+#: assets/js/modules/pandoc/editor.ts:68
+msgid "ODT"
+msgstr "ODT"
+
+#: assets/js/modules/pandoc/editor.ts:71
+msgid ""
+"Export the document to an OpenOffice/LibreOffice ODT file using pandoc."
+msgstr ""
+"Export the document to an OpenOffice/LibreOffice ODT file using pandoc."
+
+#: assets/js/modules/pandoc/editor.ts:83
 msgid "DocBook"
 msgstr "DocBook"
 
-#: pandoc/static/js/modules/pandoc/editor.js:25
+#: assets/js/modules/pandoc/editor.ts:86
 msgid "Export the document to a DocBook file using pandoc."
 msgstr "Export the document to a DocBook file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:50
+#: assets/js/modules/pandoc/editor.ts:98
 msgid "Indesign ICML"
 msgstr "Indesign ICML"
 
-#: pandoc/static/js/modules/pandoc/editor.js:53
+#: assets/js/modules/pandoc/editor.ts:101
 msgid "Export the document to an Adobe Indesign ICML file using pandoc."
 msgstr "Export the document to an Adobe Indesign ICML file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:78
+#: assets/js/modules/pandoc/editor.ts:113
 msgid "Markdown"
 msgstr "Markdown"
 
-#: pandoc/static/js/modules/pandoc/editor.js:81
+#: assets/js/modules/pandoc/editor.ts:116
 msgid "Export the document to a markdown file using pandoc."
 msgstr "Export the document to a markdown file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:86
+#: assets/js/modules/pandoc/editor.ts:121
 msgid "Commonmark"
 msgstr "Commonmark"
 
-#: pandoc/static/js/modules/pandoc/editor.js:89
+#: assets/js/modules/pandoc/editor.ts:124
 msgid "Export the document to a Commonmark file using pandoc."
 msgstr "Export the document to a Commonmark file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:116
+#: assets/js/modules/pandoc/editor.ts:137
 msgid "GitHub-Flavored Markdown"
 msgstr "GitHub-Flavored Markdown"
 
-#: pandoc/static/js/modules/pandoc/editor.js:119
+#: assets/js/modules/pandoc/editor.ts:140
 msgid "Export the document to a GitHub-Flavored Markdown file using pandoc."
 msgstr "Export the document to a GitHub-Flavored Markdown file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:146
+#: assets/js/modules/pandoc/editor.ts:153
 msgid "Markua"
 msgstr "Markua"
 
-#: pandoc/static/js/modules/pandoc/editor.js:149
+#: assets/js/modules/pandoc/editor.ts:156
 msgid "Export the document to a Markua file using pandoc."
 msgstr "Export the document to a Markua file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:176
+#: assets/js/modules/pandoc/editor.ts:169
 msgid "MultiMarkdown"
 msgstr "MultiMarkdown"
 
-#: pandoc/static/js/modules/pandoc/editor.js:179
+#: assets/js/modules/pandoc/editor.ts:172
 msgid "Export the document to a MultiMarkdown file using pandoc."
 msgstr "Export the document to a MultiMarkdown file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:206
+#: assets/js/modules/pandoc/editor.ts:185
 msgid "Pandoc Markdown"
 msgstr "Pandoc Markdown"
 
-#: pandoc/static/js/modules/pandoc/editor.js:209
+#: assets/js/modules/pandoc/editor.ts:188
 msgid "Export the document to a Pandoc Markdown file using pandoc."
 msgstr "Export the document to a Pandoc Markdown file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:236
+#: assets/js/modules/pandoc/editor.ts:201
 msgid "PHP Markdown Extra"
 msgstr "PHP Markdown Extra"
 
-#: pandoc/static/js/modules/pandoc/editor.js:239
+#: assets/js/modules/pandoc/editor.ts:204
 msgid "Export the document to a PHP Markdown Extra file using pandoc."
 msgstr "Export the document to a PHP Markdown Extra file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:268
+#: assets/js/modules/pandoc/editor.ts:219
 msgid "Richtext"
 msgstr "Richtext"
 
-#: pandoc/static/js/modules/pandoc/editor.js:271
+#: assets/js/modules/pandoc/editor.ts:222
 msgid "Export the document to a richtext file using pandoc."
 msgstr "Export the document to a richtext file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:296
+#: assets/js/modules/pandoc/editor.ts:235
 msgid "Textile"
 msgstr "Textile"
 
-#: pandoc/static/js/modules/pandoc/editor.js:299
+#: assets/js/modules/pandoc/editor.ts:238
 msgid "Export the document to a textile file using pandoc."
 msgstr "Export the document to a textile file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:324
+#: assets/js/modules/pandoc/editor.ts:250
 msgid "TEI Simple"
 msgstr "TEI Simple"
 
-#: pandoc/static/js/modules/pandoc/editor.js:327
+#: assets/js/modules/pandoc/editor.ts:253
 msgid "Export the document to a TEI Simple file using pandoc."
 msgstr "Export the document to a TEI Simple file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/editor.js:352
+#: assets/js/modules/pandoc/editor.ts:265
 msgid "Typst"
 msgstr "Typst"
 
-#: pandoc/static/js/modules/pandoc/editor.js:355
+#: assets/js/modules/pandoc/editor.ts:268
 msgid "Export the document to a typst file using pandoc."
 msgstr "Export the document to a typst file using pandoc."
 
-#: pandoc/static/js/modules/pandoc/importer.js:16
-msgid "Unknown file type"
-msgstr "Unknown file type"
-
-#: pandoc/static/js/plugins/books_overview/pandoc.js:79
-#: pandoc/static/js/plugins/documents_overview/pandoc.js:73
+#: assets/js/plugins/books_overview/pandoc.ts:108
+#: assets/js/plugins/documents_overview/pandoc.ts:86
 #, javascript-format
 msgid "Export selected as %s (via Pandoc)"
 msgstr "Export selected as %s (via Pandoc)"
 
-#: pandoc/static/js/plugins/books_overview/pandoc.js:83
+#: assets/js/plugins/books_overview/pandoc.ts:112
 #, javascript-format
 msgid "Export selected books as %s using Pandoc."
 msgstr "Export selected books as %s using Pandoc."
 
-#: pandoc/static/js/plugins/books_overview/pandoc.js:116
+#: assets/js/plugins/books_overview/pandoc.ts:145
 #, javascript-format
 msgid "Export as %s (via Pandoc)"
 msgstr "Export as %s (via Pandoc)"
 
-#: pandoc/static/js/plugins/books_overview/pandoc.js:120
+#: assets/js/plugins/books_overview/pandoc.ts:149
 #, javascript-format
 msgid "Export book as %s using Pandoc."
 msgstr "Export book as %s using Pandoc."
 
-#: pandoc/static/js/plugins/documents_overview/pandoc.js:78
+#: assets/js/plugins/documents_overview/pandoc.ts:91
 #, javascript-format
 msgid "Export the documents that have been selected as %s files using Pandoc."
-msgstr "Export the documents that have been selected as %s files using Pandoc."
+msgstr ""
+"Export the documents that have been selected as %s files using Pandoc."
+
+#~ msgid "Book cannot be exported due to lack of chapters."
+#~ msgstr "Book cannot be exported due to lack of chapters."
+
+#~ msgid "Pandoc export has been initiated."
+#~ msgstr "Pandoc export has been initiated."
+
+#~ msgid "Pandoc export failed."
+#~ msgstr "Pandoc export failed."
+
+#, javascript-format
+#~ msgid "Converting chapter %s of %s..."
+#~ msgstr "Converting chapter %s of %s..."
+
+#~ msgid "Untitled"
+#~ msgstr "Untitled"
+
+#~ msgid "Creating ZIP archive..."
+#~ msgstr "Creating ZIP archive..."
+
+#~ msgid "Pandoc book export complete."
+#~ msgstr "Pandoc book export complete."
+
+#~ msgid "Converting with Pandoc..."
+#~ msgstr "Converting with Pandoc..."
+
+#~ msgid "Downloading converted file..."
+#~ msgstr "Downloading converted file..."
+
+#~ msgid "Creating Pandoc archive..."
+#~ msgstr "Creating Pandoc archive..."
+
+#~ msgid "Pandoc export complete."
+#~ msgstr "Pandoc export complete."
+
+#~ msgid "Unknown file type"
+#~ msgstr "Unknown file type"

@@ -1,4 +1,8 @@
-import {PandocBookExporter} from "../../modules/pandoc/book_exporter"
+import {getMissingChapterData} from "@fiduswriter/books/exporter/tools"
+import {PandocBookExporter} from "@fiduswriter/pandoc/book_exporter"
+import {addProgress, gettext, interpolate} from "fwtoolkit"
+import {createChapterLoader} from "../../modules/books/adapters/chapter-loader"
+import {e2eeStrategy} from "../../modules/books/adapters/e2ee-strategy"
 
 /**
  * Pandoc plugin for the books overview.
@@ -52,18 +56,43 @@ export class BooksPandoc {
      * Helper: start a PandocBookExporter for the given parameters.
      */
     static exportBook(book, overview, format, ext, mime) {
-        const exporter = new PandocBookExporter(
-            overview.schema,
-            overview.app.csl,
-            book,
-            overview.user,
-            overview.documentList,
-            new Date(book.updated * 1000),
-            format,
-            ext,
-            mime
+        const task = addProgress(
+            "info",
+            `${book.title}: ${gettext("Exporting via Pandoc...")}`,
+            {autoClose: 6000}
         )
-        return exporter.init()
+        const progressCallback = (message, percentage) =>
+            task.update(percentage, message)
+        return getMissingChapterData(
+            book,
+            overview.documentList,
+            overview.schema,
+            {
+                loader: createChapterLoader(overview.app),
+                e2ee: e2eeStrategy,
+                progressCallback
+            }
+        )
+            .then(() => {
+                const exporter = new PandocBookExporter(
+                    overview.schema,
+                    overview.app.csl,
+                    book,
+                    overview.user,
+                    overview.documentList,
+                    new Date(book.updated * 1000),
+                    format,
+                    ext,
+                    mime,
+                    {},
+                    progressCallback
+                )
+                return exporter.init()
+            })
+            .catch(error => {
+                task.close()
+                throw error
+            })
     }
 
     /**
